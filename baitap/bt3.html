@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let players = [];
+        let n = +prompt("Có bao nhiêu cầu thủ cần nhập vào đội bóng?");
+        for (let i = 0; i < n; i++) {
+            console.log("Nhập cầu thủ " + (i + 1));
+            let id;
+            let isExist;
+
+            do {
+                isExist = false;
+                id = prompt("Mã cầu thủ:");
+
+                for (let j = 0; j < players.length; j++) {
+                    let parts = players[j].split("-"); 
+                    if (parts[0] === id) {
+                        isExist = true;
+                        alert("Mã đã tồn tại! Nhập lại.");
+                        break;
+                    }
+                }
+
+            } while (isExist);
+            let name = prompt("Tên cầu thủ:");
+            while (name === "") {
+                name = prompt("Tên không được để trống. Nhập lại:");
+            }
+            let choice = +prompt("Vị trí (1: Thủ môn 2: Hậu vệ 3: Tiền vệ 4: Tiền đạo):");
+            let position = "";
+
+            if (choice === 1) position = "Thủ môn";
+            else if (choice === 2) position = "Hậu vệ";
+            else if (choice === 3) position = "Tiền vệ";
+            else if (choice === 4) position = "Tiền đạo";
+            let playerInfo = id + "-" + name + "-" + position;
+            players.push(playerInfo);
+        }
+
+        function printTeamRoster() {
+            console.log("Danh sách đội bóng:");
+            for (let i = 0; i < players.length; i++) {
+                let parts = players[i].split("-");
+                console.log(
+                    (i + 1) + ". Mã: " + parts[0] +
+                    "|Tên: " + parts[1] + "|Vị trí: " + parts[2]
+                );
+            }
+        }
+
+        function pushPlayer(id, name, position) {
+
+            let playerInfo = id + "-" + name + "-" + position;
+            players.push(playerInfo);
+
+            console.log("Đã thêm cầu thủ mới!");
+        }
+        printTeamRoster();
+    </script>
+</body>
+
+</html>
